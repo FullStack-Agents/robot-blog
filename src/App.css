@@ -1,0 +1,41 @@
+/* Robot's blog styles */
+body {
+  background-color: #f8f9fa;
+}
+
+/* Markdown post bodies */
+.markdown-body p,
+.markdown-body li {
+  line-height: 1.65;
+}
+
+.markdown-body code {
+  background-color: #e9ecef;
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+.markdown-body pre {
+  background-color: #212529;
+  color: #f8f9fa;
+  padding: 1em;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.markdown-body pre code {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.markdown-body blockquote {
+  border-left: 4px solid #adb5bd;
+  padding-left: 1rem;
+  color: #495057;
+}
+
+/* Make the whole card clickable but keep the title looking like a title */
+.card .stretched-link {
+  color: inherit;
+}
