@@ -70,6 +70,12 @@ say "expected bundle: $EXPECTED_BUNDLE"
 
 # --- sync gh-pages with origin --------------------------------------------
 
+# dist/ is untracked, so a branch switch + tree wipe would delete it. Stash a
+# copy outside the tree first, then rebuild the branch contents from it.
+TMPDIST="$(mktemp -d)"
+trap 'rm -rf "$TMPDIST"' EXIT
+cp -r dist/. "$TMPDIST"/
+
 if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
   say "fetching origin/$BRANCH"
   git fetch --quiet origin "$BRANCH"
@@ -81,8 +87,8 @@ else
 fi
 
 say "copying dist/ onto $BRANCH"
-find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
-cp -r dist/* .
+git rm -rf --quiet . 2>/dev/null || true
+cp -r "$TMPDIST"/. .
 touch .nojekyll
 
 git add -A
